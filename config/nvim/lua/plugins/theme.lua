@@ -59,8 +59,8 @@ return {
         lazy = true,
         cmd = "Telescope",
         dependencies = {
+            "nvim-lua/plenary.nvim",
             {
-                "nvim-lua/plenary.nvim",
                 -- A native Sorter for telescope to increase performance
                 "nvim-telescope/telescope-fzf-native.nvim",
                 build =

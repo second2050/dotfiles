@@ -25,3 +25,4 @@
 [alias]
     diff2 = -c diff.external='difft --display=side-by-side' diff
 	browse = !soft browse
+	ff = pull --rebase --autostash

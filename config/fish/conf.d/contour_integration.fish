@@ -24,8 +24,15 @@ function precmd_hook_contour -d "Shell Integration hook to be invoked before eac
         (string split " " "$__karui_pokemon")[1]
 end
 
-function preexec_hook_contour -d "Run after printing prompt" -e fish_preexec
+function preexec_hook_contour -d "Run before executing command" -e fish_preexec
     set -f __app (string split " " $argv[1] | string match --regex --invert "=" -m 2)
+    if test "$__app[1]" = "fg" # correct the command if using fg
+        if test "$__app[2]" != ""
+            set __app (jobs --command (__fish_expand_pid_args "$__app[2]"))
+        else
+            set __app (jobs --command --last)
+        end
+    end
     switch $__app[1]
         case cat bat less; set -f __icon "󰧮"
         case fish_config nixos_config; set -f __icon ""

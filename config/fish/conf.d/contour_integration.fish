@@ -34,17 +34,16 @@ function preexec_hook_contour -d "Run before executing command" -e fish_preexec
         end
     end
     switch $__app[1]
+        case '.'; set -f __icon "󱄅"; set -f __app $__app[2]
         case cat bat less; set -f __icon "󰧮"
         case fish_config nixos_config; set -f __icon ""
         case git; set -f __icon ""
         case journalctl; set -f __icon ""
-        case nix nh nom lix '.' ','; set -f __icon "󱄅"
+        case nix nh nom lix ','; set -f __icon "󱄅"
         case nvim vim vi; set -f __icon ""
+        case run0; set -f __icon ""; set -f __app (if test "$__app[2]" = ""; printf 'run0'; else printf $__app[2]; end)
         case systemctl 'systemd*' userctl; set -f __icon "󰣖"
         case '*'; set -f __icon ""
-    end
-    if test "$__app[1]" = '.'
-        set -f __app $__app[2]
     end
     printf "\e]30;%s %s\e\\" "$__icon" "$__app[1]" #"$__karui_adjective" "$__karui_pokemon"
 

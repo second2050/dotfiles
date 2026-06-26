@@ -9,15 +9,21 @@ if status is-interactive && set -q SSH_CLIENT && command --query zellij
         ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/agent.sock"
         set SSH_AUTH_SOCK "$HOME/.ssh/agent.sock"
     end
-    exec zellij attach --create remote
+    # run zellij in a systemd user scope if possible
+    if command --query systemd-run
+        exec systemd-run --scope --user zellij attach --create remote
+    else
+        exec zellij attach --create remote
+    end
 end
 
 # Keybindings (Konsole/Yakuake)
-bind ctrl-h backward-kill-word
-bind ctrl-delete kill-word
 bind \eOM insert-line-under # shift-enter
-bind alt-i __sekii_show_git_status
 bind alt-c "fish_commandline_prepend command"
+bind alt-i __sekii_show_git_status
+bind ctrl-delete kill-word
+bind ctrl-h backward-kill-word
+bind ctrl-m "mommy --toggle &> /dev/null && commandline -f repaint"
 if command --query run0 # use run0 if it is available
     bind alt-s "fish_commandline_prepend run0"
 end

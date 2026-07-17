@@ -29,7 +29,7 @@ require("lazy-lsp").setup {
         ltex = {
             settings = {
                 ltex = {
-                    language = "de-DE",
+                    language = "en-US",
                 },
             },
         },

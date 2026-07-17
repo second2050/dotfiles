@@ -43,6 +43,11 @@ keymap("x", "<A-k>", ":move '<-2<CR>gv-gv", opts)
 -- NeoTree
 keymap("n", "<C-n>", ":Neotree toggle<cr>", opts)
 
+-- Command output
+vim.keymap.set("c", "<S-Enter>", function()
+  require("noice").redirect(vim.fn.getcmdline())
+end, { desc = "Redirect Cmdline" })
+
 wk.add({
     { "<leader>c", "<cmd>lua vim.opt.list = not vim.opt.list:get()<cr>", desc = "Toggle List Chars", remap = false },
     { "<leader>e", group = "Teamtype", remap = false },

@@ -540,7 +540,7 @@ profiles:
             indicator:
                 left: " {InputMode:Bold,Color=#2fd0ef}{Tabs:ActiveColor=#2fd0ef,Left=  }{SearchPrompt:Left=  }{TraceMode:Bold,Color=#2fd0ef,Left=  }{ProtectedMode:Bold,Left=  }"
                 middle: ""
-                right: "{Title:Right= / }{HistoryLineCount:Faint,Color=#c0c0c0,Right= / }{VTType} "
+                right: "{HistoryLineCount:Faint,Color=#c0c0c0,Right= }{VTType} "
         background:
             opacity: 0.67
             blur: false

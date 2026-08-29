@@ -17,12 +17,21 @@ if status is-interactive && set -q SSH_CLIENT && command --query zellij
     end
 end
 
-# Keybindings (Konsole/Yakuake)
-bind \eOM insert-line-under # shift-enter
+# Keybindings
+## Cursor Movement
+bind ctrl-left backward-word
+bind ctrl-right forward-word
+bind alt-left prevd-or-backward-token
+bind alt-right nextd-or-forward-token
+## Token Deletion
+bind ctrl-delete kill-word
+bind ctrl-backspace backward-kill-word
+bind alt-delete kill-token
+bind alt-backspace backward-kill-token
+## Others
+bind shift-enter insert-line-under # shift-enter
 bind alt-c "fish_commandline_prepend command"
 bind alt-i __sekii_show_git_status
-bind ctrl-delete kill-word
-bind ctrl-h backward-kill-word
 bind ctrl-m "mommy --toggle &> /dev/null && commandline -f repaint"
 if command --query run0 # use run0 if it is available
     bind alt-s "fish_commandline_prepend run0"

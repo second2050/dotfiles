@@ -1,5 +1,5 @@
 # switch to zellij if connected via ssh and interactive
-if status is-interactive && set -q SSH_CLIENT && command --query zellij
+if status is-interactive && set -q SSH_CLIENT && command --query zellij && not set -q NO_ZELLIJ
     set --erase SSH_CLIENT
     set --erase SSH_TTY
     set --erase SSH_CONNECTION
@@ -7,12 +7,17 @@ if status is-interactive && set -q SSH_CLIENT && command --query zellij
     # to a known location which can be updated to a new socket on reconnection
     if set -q SSH_AUTH_SOCK
         ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/agent.sock"
-        set SSH_AUTH_SOCK "$HOME/.ssh/agent.sock"
     end
+    set --export SSH_AUTH_SOCK "$HOME/.ssh/agent.sock"
     # run zellij in a systemd user scope if possible
-    if command --query systemd-run
-        exec systemd-run --scope --user zellij attach --create remote
-    else
+    if command --query systemd-run && not userctl is-active zellij-remote.scope --quiet
+        exec systemd-run --scope --user --quiet \
+            --setenv=SSH_AUTH_SOCK \
+            --unit="zellij-remote" -- \
+            zellij attach --create remote
+    else if command --query systemd-run && userctl is-active zellij-remote.scope --quiet
+        exec zellij attach remote
+    else # fallback for non systemd systems
         exec zellij attach --create remote
     end
 end

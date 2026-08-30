@@ -7,6 +7,7 @@ simplified_ui false
 session_serialization false
 show_startup_tips false
 show_release_notes true
+scrollback_editor "/home/karui/.config/zellij/sbe.sh"
 ui {
     pane_frames {
         rounded_corners true
@@ -73,13 +74,6 @@ plugins {
         datetime_timezone "Europe/Berlin"
         pipe_zjstatus_hints_format "{output}"
     }
-    zellij_forgot location="https://github.com/karimould/zellij-forgot/releases/download/0.4.1/zellij_forgot.wasm" {
-        "LOAD_ZELLIJ_BINDINGS" "true"
-    }
-    zjquit location="https://github.com/cristiand391/zj-quit/releases/download/0.3.1/zj-quit.wasm" {
-        confirm_key "y"
-        cancel_key "Esc"
-    }
     zjstatus-hints location="https://github.com/b0o/zjstatus-hints/releases/download/v0.1.4/zjstatus-hints.wasm" {
         max_length 0 // 0 = unlimited
         overflow_str "…"
@@ -117,12 +111,6 @@ keybinds clear-defaults=true {
     normal {
         bind "left" { MoveFocusOrTab "left"; }
         bind "right" { MoveFocusOrTab "right"; }
-        bind "?" {
-            LaunchOrFocusPlugin "zellij_forgot" {
-                floating true
-            }
-            SwitchToMode "locked"
-        }
         bind "[" { PreviousSwapLayout; }
         bind "]" { NextSwapLayout; }
         bind "f" { ToggleFloatingPanes; }
@@ -130,14 +118,6 @@ keybinds clear-defaults=true {
         bind "h" { MoveFocusOrTab "left"; }
         bind "l" { MoveFocusOrTab "right"; }
         bind "n" { NewPane; }
-        bind "q" {
-            MessagePlugin "zjquit" {
-                name ""
-                launch_new true
-                floating true
-            }
-            SwitchToMode "locked"
-        }
         bind "x" { CloseFocus; }
     }
     locked {

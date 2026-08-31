@@ -7,6 +7,7 @@ if not set -q XDG_DATA_HOME; set --export XDG_DATA_HOME "$HOME/.local/share"; en
 if not set -q XDG_STATE_HOME; set --export XDG_STATE_HOME "$HOME/.local/state"; end
 set FISH_FUNCTION_DIR "$__fish_config_dir/functions"
 if command --query nvim; set --export MANPAGER "nvim -c Man!"; end
+set --export NIXPKGS_ALLOW_UNFREE 1
 
 ## Less options
 set --local less_promptM '?f%f .?n?m(%T %i of %m) ..?ltlines %lt-%lb?L/%L. :byte %bB?s/%s. .?e(END) ?x- Next\: %x.:?pB%pB\%..%t (press h for help or q to quit)'

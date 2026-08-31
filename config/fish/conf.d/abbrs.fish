@@ -9,4 +9,7 @@ if command --query nmcli
     abbr nmup nmcli connection up
     abbr nmdown nmcli connection down
 end
-
+if command --query nix
+    abbr --set-cursor "," "nix shell --impure nixpkgs#%"
+    abbr --set-cursor "." "nix run --impure nixpkgs#%"
+end

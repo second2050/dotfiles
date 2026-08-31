@@ -41,7 +41,7 @@ function preexec_hook_contour -d "Run before executing command" -e fish_preexec
         case journalctl; set -f __icon ""
         case nix nh nom lix ','; set -f __icon "󱄅"
         case nvim vim vi; set -f __icon ""
-        case run0; set -f __icon ""; set -f __app (if test "$__app[2]" = ""; printf 'run0'; else printf $__app[2]; end)
+        case run0; set -f __icon ""; set -f __app (if test "$__app[2]" = ""; printf 'run0'; else; printf $__app[2]; end)
         case systemctl 'systemd*' userctl; set -f __icon "󰣖"
         case '*'; set -f __icon ""
     end

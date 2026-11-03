@@ -6,5 +6,8 @@ __pycache__
 __init__.py
 
 # machine specific files
+config/contour/command-history.yml
+config/contour/gui-state.yml
+config/direnv/lib/hm-nix-direnv.sh
 config/fish/fish_variables
 

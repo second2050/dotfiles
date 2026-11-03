@@ -48,6 +48,10 @@ vim.keymap.set("c", "<S-Enter>", function()
   require("noice").redirect(vim.fn.getcmdline())
 end, { desc = "Redirect Cmdline" })
 
+-- folding (nvim-ufo)
+vim.keymap.set('n', 'zR', require('ufo').openAllFolds)
+vim.keymap.set('n', 'zM', require('ufo').closeAllFolds)
+
 wk.add({
     { "<leader>c", "<cmd>lua vim.opt.list = not vim.opt.list:get()<cr>", desc = "Toggle List Chars", remap = false },
     { "<leader>e", group = "Teamtype", remap = false },

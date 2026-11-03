@@ -1,5 +1,11 @@
 -- setup general look of neovim
-vim.opt.fillchars = { eob = " " } -- Hide "End of Buffer" (Tilde) Character
+vim.opt.fillchars = {
+    eob = " ", -- Hide "End of Buffer" (Tilde) Character
+    fold = " ",
+    foldsep = " ",
+    foldopen = "",
+    foldclose = "",
+}
 vim.opt.number = true -- Show Line Numbers
 vim.opt.cursorline = true -- highlight current line
 
@@ -20,6 +26,14 @@ vim.opt.scrolloff = 5
 -- transparent winbar
 vim.api.nvim_set_hl(0, "WinBar", {fg = "#ffffff", bg = nil})
 vim.api.nvim_set_hl(0, "WinBarNC", {fg = "#ffffff", bg = nil})
+
+-- folding (nvim-ufo)
+vim.opt.foldcolumn = '0'
+vim.opt.foldlevel = 99 -- Using ufo provider need a large value
+vim.opt.foldlevelstart = 99
+vim.opt.foldenable = true
+vim.api.nvim_set_hl(0, "FoldColumn", {bg = nil})
+vim.api.nvim_set_hl(0, "Folded", {bg = nil})
 
 -- windows specifics
 if vim.loop.os_uname().sysname == "Windows_NT" then

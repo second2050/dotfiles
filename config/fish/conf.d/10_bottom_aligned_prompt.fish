@@ -13,5 +13,5 @@ function clear --wraps clear
 end
 
 # make ctrl-l keep the prompt at the bottom
-bind ctrl-l "clear -x" repaint
+bind ctrl-l "clear" repaint
 

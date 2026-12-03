@@ -131,6 +131,9 @@ theme: system
 tab_bar_visibility: always
 tab_bar_position: bottom
 tab_switch_on_horizontal_wheel: false
+tab_style:
+  close_button: never
+  new_tab_button: hidden
 chrome_density: minimal
 secure_input: auto
 folding:
@@ -147,6 +150,7 @@ gutter:
   line_number_width: 6
   timestamps: false
   timestamp_format: '%H:%M:%S'
+text_scaling_method: rerasterize
 
 # Hosts
 # -----
@@ -157,12 +161,20 @@ hosts:
         url: "ssh://obake"
     rddbn:
         url: "ssh://rddbn"
+        remote_command: "ln -sf $SSH_AUTH_SOCK $HOME/.ssh/contour_agent.sock; export SSH_AUTH_SOCK=$HOME/.ssh/contour_agent.sock; contour daemon --stdio"
+        profile: "fish"
+    onryo:
+        url: "ssh://onryo"
+        remote_command: "caffeinate -s contour daemon --stdio"
+        profile: "fish"
 
 # Terminal Profiles
 # -----------------
 #
 # Dominates how your terminal visually looks like. You will need at least one terminal profile.
 profiles:
+    fish:
+        shell: "/usr/bin/env fish"
     main: 
         escape_sandbox: true
         copy_last_mark_range_offset: 0
@@ -170,7 +182,6 @@ profiles:
         size_indicator_on_resize: true
         fullscreen: false
         maximized: false
-        search_mode_switch: false
         insert_after_yank: false
         bell:
             sound: default
@@ -566,6 +577,8 @@ input_mapping:
     - { mods: [Alt,Control]       , key: 'L'                     , action: HintMode, patterns: url|filepath|ipv4|ipv6, hint_action: Open }
     - { mods: [Alt,Control]       , key: '['                     , action: ViNormalMode, mode: 'Insert' }
     - { mods: [Alt]               , key: 'Escape'                , action: ViNormalMode, mode: 'Insert' }
-    - { mods: [Shift]             , key: 'R'                     , action: SetTabTitle, mode: '~Insert' }
+    - { mods: [Shift]             , key: 'R'                     , action: RenameTab, mode: '~Insert' }
     - { mods: []                  , key: 'C'                     , action: OpenCommandPalette, mode: '~Insert' }
     - { mods: []                  , key: 'M'                     , action: OpenContextMenu, mode: '~Insert' }
+    - { mods: []                  , key: 'D'                     , action: ShowSwitcher, mode: '~Insert' }
+    - { mods: []                  , key: 'S'                     , action: ToggleSidebar, mode: '~Insert' }
